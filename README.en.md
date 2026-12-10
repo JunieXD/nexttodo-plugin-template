@@ -11,7 +11,8 @@ A start for writing [NextTodo](https://github.com/JunieXD/NextTodo) plugins with
 1. On GitHub, click "Use this template" to make your own repository, and clone it.
 2. Edit `plugin.json`: the name, description, author, categories, permissions and pages. VS Code suggests and checks its fields.
 3. `npm install`, then `npm run build`, which makes `dist/plugin.zip`.
-4. In NextTodo, pick it in Settings → Plugins → Add plugin → Install from file to see it. After changing the code, build and install from the file again.
+4. In NextTodo, pick it in Settings → Plugins → Add plugin → Install from file to see it.
+5. To see your changes as you write: `npm run dev`, then turn on Developer mode in Settings → Plugins on the web or in the desktop app; it reloads a few seconds after you change the code. After changing `plugin.json`, build and install from the file again; on a phone, do that after every change.
 
 The page is `index.html` and `src/`. Build the interface with the components NextTodo puts in the page (`<nt-button>`, `<nt-row>`, `<nt-task>` and others) and the theme variables starting with `--nt-`: it then follows NextTodo's theme, light or dark and text size.
 
@@ -26,5 +27,6 @@ The page is `index.html` and `src/`. Build the interface with the components Nex
 
 | Command | What it does |
 |---|---|
+| `npm run dev` | Builds again whenever a file changes, for NextTodo's developer mode at `http://127.0.0.1:5174` |
 | `npm run build` | Checks the types and makes `dist/plugin.zip` |
 | `npm run check` | Checks the package; with `-- --strict` it also fails on what goes against the rules for plugins, as the community list checks |
