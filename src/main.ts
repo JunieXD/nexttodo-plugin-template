@@ -16,6 +16,15 @@ async function draw() {
     .flatMap((task) => (task.status === "ready" || task.status === "waiting") && task.due && task.due.date <= today() ? [{ task, at: `${task.due.date} ${task.due.time ?? ""}` }] : [])
     .sort((a, b) => a.at.localeCompare(b.at));
   list.replaceChildren(...(due.length ? due.map(({ task }) => row(task)) : [empty()]));
+  drawAtMidnight();
+}
+
+/** Draws again at midnight: today moves on with no data changing, so no `data` comes. */
+let midnight = 0;
+function drawAtMidnight() {
+  const now = new Date();
+  clearTimeout(midnight);
+  midnight = setTimeout(() => void draw(), new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1).getTime() - now.getTime());
 }
 
 function row(task: Task) {
