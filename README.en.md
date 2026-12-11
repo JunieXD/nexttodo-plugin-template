@@ -4,7 +4,7 @@
 
 A start for writing [NextTodo](https://github.com/JunieXD/NextTodo) plugins with TypeScript and Vite. It is a plugin itself, "Due today": a page listing the tasks due today or overdue.
 
-`README.md` and `README.en.md` go into the plugin's package and show in its details in NextTodo, in the interface's language: once your plugin is written, put its introduction there. The full guide is [Write a plugin](https://juniexd.github.io/NextTodo/en/guide/plugins) on the website.
+`README.md` and `README.en.md` go into the plugin's package and show in NextTodo's install dialog and the plugin's details, in the interface's language. Once your plugin is written, put its introduction there: only the first 4 lines show at first, so start with what it does (the title it starts with and the links to other languages don't show), and leave notes for developers to the end. The full guide is [Write a plugin](https://juniexd.github.io/NextTodo/en/guide/plugins) on the website.
 
 ## Getting started
 

@@ -4,7 +4,7 @@
 
 用 TypeScript 和 Vite 写 [NextTodo](https://github.com/JunieXD/NextTodo) 插件的起点。它本身就是一个插件“今天截止”：一页列出今天截止和已经过期的事项。
 
-`README.md` 和 `README.en.md` 会打进插件包，按界面语言显示在 NextTodo 的插件详情里，写好插件后换成插件自己的介绍。完整的开发文档见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)。
+`README.md` 和 `README.en.md` 会打进插件包，按界面语言显示在 NextTodo 安装插件的确认框和插件详情里。写好插件后换成插件自己的介绍：一开始只显示前 4 行，开头先写清它做什么（开头的一级标题和其他语言的链接不显示），开发说明放后面。完整的开发文档见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)。
 
 ## 开始
 
