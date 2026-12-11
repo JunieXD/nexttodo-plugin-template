@@ -4,9 +4,11 @@
 
 用 TypeScript 和 Vite 写 [NextTodo](https://github.com/JunieXD/NextTodo) 插件的起点。它本身就是一个插件“今天截止”：一页列出今天截止和已经过期的事项。
 
-这个文件会打进插件包，显示在 NextTodo 的插件详情里，写好插件后换成你的插件的介绍。
+`README.md` 和 `README.en.md` 会打进插件包，按界面语言显示在 NextTodo 的插件详情里，写好插件后换成插件自己的介绍。完整的开发文档见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)。
 
 ## 开始
+
+须安装 Node.js 22.12 或更新的版本。
 
 1. 在 GitHub 上点 “Use this template” 建自己的仓库，克隆下来。
 2. 改 `plugin.json`：名字、介绍、作者、分类、权限和页面。在 VS Code 里打开时有字段的提示和校验。
@@ -18,10 +20,12 @@
 
 ## 发布
 
-1. 改 `plugin.json` 的 `version`，提交。
+仓库须公开，其他人才能从 GitHub 安装。
+
+1. 改 `plugin.json` 的 `version`，提交；`package-lock.json` 保留并一起提交，发布时按它安装依赖。
 2. 打标签并推送，标签的说明就是更新说明：`git tag -a v1.0.1 -m "修好了……"`，`git push origin v1.0.1`。
 3. GitHub Actions 检查后发 Release，附上 `plugin.zip`。别人在“添加插件”里贴仓库地址就能安装，之后每天自动更新。
-4. 想进社区列表，给 [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins) 提 PR。
+4. 想进社区列表，先用 `npm run check -- --strict` 检查，再给 [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins) 提 PR。
 
 ## 命令
 

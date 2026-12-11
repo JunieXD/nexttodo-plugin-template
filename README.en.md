@@ -4,9 +4,11 @@
 
 A start for writing [NextTodo](https://github.com/JunieXD/NextTodo) plugins with TypeScript and Vite. It is a plugin itself, "Due today": a page listing the tasks due today or overdue.
 
-`README.md` goes into the plugin's package and shows in its details in NextTodo: once your plugin is written, put its introduction there.
+`README.md` and `README.en.md` go into the plugin's package and show in its details in NextTodo, in the interface's language: once your plugin is written, put its introduction there. The full guide is [Write a plugin](https://juniexd.github.io/NextTodo/en/guide/plugins) on the website.
 
 ## Getting started
+
+You need Node.js 22.12 or later.
 
 1. On GitHub, click "Use this template" to make your own repository, and clone it.
 2. Edit `plugin.json`: the name, description, author, categories, permissions and pages. VS Code suggests and checks its fields.
@@ -18,10 +20,12 @@ The page is `index.html` and `src/`. Build the interface with the components Nex
 
 ## Releasing
 
-1. Change `version` in `plugin.json` and commit.
+The repository needs to be public for others to install from GitHub.
+
+1. Change `version` in `plugin.json` and commit; keep `package-lock.json` and commit it too, as releasing installs from it.
 2. Tag and push; the tag's message is what's new: `git tag -a v1.0.1 -m "Fixed …"`, `git push origin v1.0.1`.
 3. GitHub Actions checks it and makes a Release with `plugin.zip`. Anyone can then install it by pasting the repository's address in Add plugin, and it updates itself daily.
-4. To be on the community list, open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins).
+4. To be on the community list, check with `npm run check -- --strict`, then open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins).
 
 ## Commands
 
