@@ -25,7 +25,7 @@
 1. 改 `plugin.json` 的 `version`，提交；`package-lock.json` 保留并一起提交，发布时按它安装依赖。
 2. 打标签并推送，标签的说明就是更新说明：`git tag -a v1.0.1 -m "修好了……"`，`git push origin v1.0.1`。
 3. GitHub Actions 检查后发 Release，附上 `plugin.zip`。别人在“添加插件”里贴仓库地址就能安装，之后每天自动更新。
-4. 想进社区列表，先用 `npm run check -- --strict` 检查，再给 [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins) 提 PR。
+4. 想进社区列表，打标签前先用 `npm i -D @nexttodo/plugin@latest` 升到最新的检查工具（社区列表用最新的查，规则会增加），`npm run check -- --strict` 没有提示再发布，然后给 [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins) 提 PR。
 
 ## 命令
 

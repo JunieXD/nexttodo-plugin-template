@@ -61,7 +61,7 @@ Permissions and errors
 
 ## Before publishing
 
-1. `npm run build` has no errors and `npm run check -- --strict` says nothing.
+1. `npm install -D @nexttodo/plugin@latest` first: the community list checks with the newest tool, and its rules grow. Then `npm run build` has no errors and `npm run check -- --strict` says nothing.
 2. Look at every page on a phone and a computer, light and dark, in Chinese and English, with no data and with a lot.
 3. `README.md` and `README.en.md` show in NextTodo's install dialog, only their first 4 lines at first: start with what the plugin does.
 4. Raise `version` in `plugin.json`, commit with `package-lock.json`, then tag with a message and push the tag (`git tag -a v1.0.1 -m "What changed"`, `git push origin v1.0.1`). GitHub Actions checks it and publishes the release.

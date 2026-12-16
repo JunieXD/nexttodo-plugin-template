@@ -25,7 +25,7 @@ The repository needs to be public for others to install from GitHub.
 1. Change `version` in `plugin.json` and commit; keep `package-lock.json` and commit it too, as releasing installs from it.
 2. Tag and push; the tag's message is what's new: `git tag -a v1.0.1 -m "Fixed …"`, `git push origin v1.0.1`.
 3. GitHub Actions checks it and makes a Release with `plugin.zip`. Anyone can then install it by pasting the repository's address in Add plugin, and it updates itself daily.
-4. To be on the community list, check with `npm run check -- --strict`, then open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins).
+4. To be on the community list, before tagging update to the newest check tool with `npm i -D @nexttodo/plugin@latest` (the list checks with the newest, and its rules grow), publish once `npm run check -- --strict` has nothing to say, then open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins).
 
 ## Commands
 
