@@ -5,6 +5,7 @@ This repository is a NextTodo plugin. NextTodo is a to-do app built around what 
 ## Read first
 
 - The plugin guide holds every rule: https://juniexd.github.io/NextTodo/en/guide/plugins (in Chinese: https://juniexd.github.io/NextTodo/guide/plugins). Read all of it before writing code, and again when unsure.
+- If the `nexttodo` command line is installed (`nexttodo --version` works), run `nexttodo skill install` once: it gives you NextTodo's plugin skill, so later sessions, here or in a new repository, know where all this is.
 - The installed package is the truth about the API; don't write from memory:
   - `node_modules/@nexttodo/plugin/types/plugins/api.d.ts`: `nt`, its events and the data it gives
   - `node_modules/@nexttodo/plugin/types/api/types/`: tasks, folders and the other entities
@@ -40,7 +41,7 @@ Data
 Events and time
 - `data` is for drawing again only. Never write in it: the plugin's own writes bring it back, and it never stops.
 - `task.*` events come only from the user on this device; take them as hints and work from `nt.data()`.
-- Don't poll. Background timers are a minute or longer.
+- Don't poll. Changes to `nt.storage`, from the plugin's settings page say, come as `data` too: read it again there. Background timers are a minute or longer.
 - "Today" comes from `getFullYear()`, `getMonth()` and `getDate()`, never `toISOString()` (UTC). A page showing today draws again at midnight.
 - At most 60 writes a minute per device: badge many tasks in one `nt.badges.set({...})` (up to 1000 a call, as `nt.apply` takes up to 1000 ops), and take badges off with `null` when they no longer fit.
 
@@ -49,7 +50,7 @@ Agents
 - Make every change before the handler returns. Throw errors whose `message` tells the agent what to put right. Mark actions that change nothing `"changes": false`.
 
 Interface
-- Use NextTodo's components (`<nt-button>`, `<nt-row>`, `<nt-select>`, `<nt-switch>`, …) and only the `--nt-*` theme variables for colours, fonts, corners and spacing; no colours or fonts of your own. Follow `nt.context` and its `context` event: language, theme, light or dark, layout.
+- Use NextTodo's components (`<nt-button>`, `<nt-row>`, `<nt-select>`, `<nt-switch>`, …) and only the `--nt-*` theme variables for colours, fonts, corners and spacing; no colours or fonts of your own. Corners too (API 1.2): blocks of content go in `<nt-card>`, and what you draw yourself takes `--nt-radius` (cards), `--nt-radius-button` (buttons) or `--nt-radius-small` (fields), never a fixed `border-radius`, which looks wrong in the Plain and Paper themes. Follow `nt.context` and its `context` event: language, theme, light or dark, layout.
 - Phone first: one hand, tap targets of 44 px or more, and it works in narrow and wide layouts.
 - Toasts, confirmations and pickers through `nt.ui`; dates through `nt.format`.
 - Every text in Chinese and English at least, in NextTodo's words: task, folder, due, start, done.
