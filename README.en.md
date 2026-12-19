@@ -2,11 +2,21 @@
 
 [简体中文](README.md)
 
-A start for writing [NextTodo](https://github.com/JunieXD/NextTodo) plugins with TypeScript and Vite. It is a plugin itself, "Due today": a page listing the tasks due today or overdue.
+A page listing the tasks due today or overdue, the earliest first, in NextTodo's own rows: tap one to open it, tick it to finish it. This repository is the template for writing [NextTodo](https://github.com/JunieXD/NextTodo) plugins with TypeScript and Vite, and is that plugin, "Due today", itself.
 
-`README.md` and `README.en.md` go into the plugin's package and show in NextTodo's install dialog and the plugin's details, in the interface's language. Once your plugin is written, put its introduction there: only the first 4 lines show at first, so start with what it does (the title it starts with and the links to other languages don't show), and leave notes for developers to the end. The full guide is [Write a plugin](https://juniexd.github.io/NextTodo/en/guide/plugins) on the website.
+## How to use
 
-## Getting started
+Once installed, there is a page "Due today": on a computer in the left column under Calendar, on a phone in the bottom bar's item before Settings. With nothing due today, it says "Nothing due today".
+
+## Permissions
+
+- Read (`read`): reads the tasks to pick those due today or overdue.
+
+## Developing
+
+`README.md` and `README.en.md` go into the plugin's package and show in NextTodo's install dialog and the plugin's details, in the interface's language, under the screenshots in `plugin.json` (`screenshots`). Once your plugin is written, replace the paragraph at the top, "How to use" and "Permissions" with your plugin's, add a "Settings" section if it has a settings page, put in your plugin's screenshots, and delete this section. How to write the name, description, screenshots and README is in [Rules](https://juniexd.github.io/NextTodo/en/guide/plugins#rules) on the website, and `npm run check -- --strict` checks them.
+
+### Getting started
 
 You need Node.js 22.12 or later.
 
@@ -18,7 +28,7 @@ You need Node.js 22.12 or later.
 
 The page is `index.html` and `src/`. Build the interface with the components NextTodo puts in the page (`<nt-button>`, `<nt-row>`, `<nt-task>` and others) and the theme variables starting with `--nt-`: it then follows NextTodo's theme, light or dark and text size.
 
-## Releasing
+### Releasing
 
 The repository needs to be public for others to install from GitHub.
 
@@ -27,7 +37,7 @@ The repository needs to be public for others to install from GitHub.
 3. GitHub Actions checks it and makes a Release with `plugin.zip`. Anyone can then install it by pasting the repository's address in Add plugin, and it updates itself daily.
 4. To be on the community list, before tagging update to the newest check tool with `npm i -D @nexttodo/plugin@latest` (the list checks with the newest, and its rules grow), publish once `npm run check -- --strict` has nothing to say, then open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins).
 
-## Commands
+### Commands
 
 | Command | What it does |
 |---|---|

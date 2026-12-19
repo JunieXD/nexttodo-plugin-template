@@ -2,11 +2,21 @@
 
 [English](README.en.md)
 
-用 TypeScript 和 Vite 写 [NextTodo](https://github.com/JunieXD/NextTodo) 插件的起点。它本身就是一个插件“今天截止”：一页列出今天截止和已经过期的事项。
+一页列出今天截止和已经过期的事项，最早的在前，用 NextTodo 自己的行显示：点一项打开它，勾掉就完成。这个仓库是用 TypeScript 和 Vite 写 [NextTodo](https://github.com/JunieXD/NextTodo) 插件的模板，它本身就是这个插件“今天截止”。
 
-`README.md` 和 `README.en.md` 会打进插件包，按界面语言显示在 NextTodo 安装插件的确认框和插件详情里。写好插件后换成插件自己的介绍：一开始只显示前 4 行，开头先写清它做什么（开头的一级标题和其他语言的链接不显示），开发说明放后面。完整的开发文档见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)。
+## 怎么用
 
-## 开始
+装好后多出一页“今天截止”：电脑上在左栏“日历”下方，手机上在底部栏“设置”前面那一项。今天没有要截止的，写“今天没有要截止的事项”。
+
+## 权限
+
+- 读取（`read`）：读事项，挑出今天截止和已经过期的。
+
+## 开发
+
+`README.md` 和 `README.en.md` 会打进插件包，按界面语言显示在 NextTodo 安装插件的确认框和插件详情里，`plugin.json` 里的截图（`screenshots`）显示在它上面。写好插件后，把上面的开头一段、“怎么用”和“权限”换成插件自己的，有设置页的加一节“设置”，截图换成插件自己的，再删掉这一节。名字、介绍、截图和 README 的写法见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)的“规范”，`npm run check -- --strict` 会查。
+
+### 开始
 
 须安装 Node.js 22.12 或更新的版本。
 
@@ -18,7 +28,7 @@
 
 页面在 `index.html` 和 `src/` 里。界面用 NextTodo 放进页面的组件（`<nt-button>`、`<nt-row>`、`<nt-task>` 等）和 `--nt-` 开头的主题变量，跟着 NextTodo 的主题、深浅色和字号变。
 
-## 发布
+### 发布
 
 仓库须公开，其他人才能从 GitHub 安装。
 
@@ -27,7 +37,7 @@
 3. GitHub Actions 检查后发 Release，附上 `plugin.zip`。别人在“添加插件”里贴仓库地址就能安装，之后每天自动更新。
 4. 想进社区列表，打标签前先用 `npm i -D @nexttodo/plugin@latest` 升到最新的检查工具（社区列表用最新的查，规则会增加），`npm run check -- --strict` 没有提示再发布，然后给 [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins) 提 PR。
 
-## 命令
+### 命令
 
 | 命令 | 做什么 |
 |---|---|
