@@ -11,7 +11,7 @@
 须安装 Node.js 22.12 或更新的版本。
 
 1. 在 GitHub 上点 “Use this template” 建自己的仓库，克隆下来。
-2. 改 `plugin.json`：名字、介绍、作者、分类、权限和页面。在 VS Code 里打开时有字段的提示和校验。
+2. 改 `plugin.json`：名字、介绍、作者、分类、权限和页面。在 VS Code 里打开时有字段的提示和校验。`LICENSE` 里的 `[year]` 和 `[your name]` 换成年份和你的名字，没换的发布会失败；插件里带了别人的代码、图片或数据的，在这份文件里写明来源和许可证。
 3. `npm install`，再 `npm run build`，打出 `dist/plugin.zip`。
 4. 在 NextTodo 的“设置 → 插件 → 添加插件 → 从文件安装”里选它，就能看到效果。
 5. 边写边看：`npm run dev`，再在网页版或桌面 App 的“设置 → 插件”里打开“开发者模式”，改了代码几秒内就重新加载。`plugin.json` 改了要重新打包、从文件安装；手机上也是每次重新打包、从文件安装。

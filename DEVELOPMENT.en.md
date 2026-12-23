@@ -11,7 +11,7 @@ This repository is the template for writing [NextTodo](https://github.com/JunieX
 You need Node.js 22.12 or later.
 
 1. On GitHub, click "Use this template" to make your own repository, and clone it.
-2. Edit `plugin.json`: the name, description, author, categories, permissions and pages. VS Code suggests and checks its fields.
+2. Edit `plugin.json`: the name, description, author, categories, permissions and pages. VS Code suggests and checks its fields. In `LICENSE`, replace `[year]` and `[your name]` with the year and your name, or releasing fails; if the plugin includes code, images or data by others, say in this file where they come from and their licenses.
 3. `npm install`, then `npm run build`, which makes `dist/plugin.zip`.
 4. In NextTodo, pick it in Settings → Plugins → Add plugin → Install from file to see it.
 5. To see your changes as you write: `npm run dev`, then turn on Developer mode in Settings → Plugins on the web or in the desktop app; it reloads a few seconds after you change the code. After changing `plugin.json`, build and install from the file again; on a phone, do that after every change.
