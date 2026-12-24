@@ -53,6 +53,7 @@ Interface
 - Use NextTodo's components (`<nt-button>`, `<nt-row>`, `<nt-select>`, `<nt-switch>`, …) and only the `--nt-*` theme variables for colours, fonts, corners and spacing; no colours or fonts of your own. Corners too (API 1.2): blocks of content go in `<nt-card>`, and what you draw yourself takes `--nt-radius` (cards), `--nt-radius-button` (buttons) or `--nt-radius-small` (fields), never a fixed `border-radius`, which looks wrong in the Plain and Paper themes. Follow `nt.context` and its `context` event: language, theme, light or dark, layout.
 - Phone first: one hand, tap targets of 44 px or more, and it works in narrow and wide layouts.
 - Toasts, confirmations and pickers through `nt.ui`; dates through `nt.format`.
+- A theme that only changes colours looks much like the built-in ones: give at least a background (`background-1` to `background-4`, or `images`), `style`, and a picture or two (`header`, `icons`), as the example in the guide's Themes section does.
 - Every text in Chinese and English at least, in NextTodo's words: task, folder, due, start, done.
 - Forms can't be submitted: handle button clicks, and Enter unless `e.isComposing`.
 
